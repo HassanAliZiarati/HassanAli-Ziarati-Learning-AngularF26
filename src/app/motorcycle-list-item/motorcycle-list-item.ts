@@ -5,9 +5,10 @@ import { RouterLink } from '@angular/router';
 import { TitleCasePipe, CurrencyPipe } from '@angular/common';
 import { CategoryLabelPipe } from '../pipes/category-label-pipe';
 import { PriceLabelPipe} from '../pipes/price-label-pipe';
+import {Confirm} from '../directives/confirm';
 
 @Component({
-  imports: [RouterLink, TitleCasePipe, CurrencyPipe, CategoryLabelPipe, PriceLabelPipe],
+  imports: [RouterLink, TitleCasePipe, CurrencyPipe, CategoryLabelPipe, PriceLabelPipe, Confirm],
   selector: 'app-motorcycle-list-item',
   styleUrl: './motorcycle-list-item.css',
   templateUrl: './motorcycle-list-item.html',

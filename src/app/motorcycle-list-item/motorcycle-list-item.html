@@ -1,3 +1,4 @@
+
 <div class="motorcycle-item-style">
 
   <h2>{{ motorcycle().title | titlecase}}</h2>
@@ -25,8 +26,11 @@
     Edit
   </button>
 
-  <!-- Delete button -->
-  <button type="button" (click)="openMotorcycle()">
+  <!-- Ask before deleting -->
+  <button
+    type="button"
+    appConfirm="Delete this motorcycle?"
+    (confirmed)="openMotorcycle()">
     Delete
   </button>
 </div>
