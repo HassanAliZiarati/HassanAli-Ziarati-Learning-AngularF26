@@ -3,9 +3,10 @@ import { MotorcycleListItem } from '../motorcycle-list-item/motorcycle-list-item
 import { MotorcycleEvent } from '../shared/models/motorcycle-event';
 import { MotorcycleService} from '../services/motorcycle';
 import { DecimalPipe} from '@angular/common';
+import {Highlight} from '../directives/highlight';
 
 @Component({
-  imports: [MotorcycleListItem, DecimalPipe],
+  imports: [MotorcycleListItem, DecimalPipe, Highlight],
   selector: 'app-motorcycle-list',
   styleUrl: './motorcycle-list.css',
   templateUrl: './motorcycle-list.html',

@@ -9,6 +9,8 @@
 
 @for (motorcycle of motorcycleList(); track motorcycle.id) {
   <app-motorcycle-list-item
+
+    appHighlight="lighblue"
     [motorcycle]="motorcycle"
     [class.even] = "$even"
     [class.odd]="$odd"

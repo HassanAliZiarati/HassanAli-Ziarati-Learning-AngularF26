@@ -1,8 +1,9 @@
 import { Component,input, inject, computed, OnInit, OnDestroy } from '@angular/core';
 import { MotorcycleService } from '../services/motorcycle';
+import {Highlight} from '../directives/highlight';
 
 @Component({
-  imports: [],
+  imports: [Highlight],
   selector: 'app-motorcycle-detail',
   styleUrl: './motorcycle-detail.css',
   templateUrl: './motorcycle-detail.html',

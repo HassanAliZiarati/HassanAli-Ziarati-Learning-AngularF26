@@ -1,6 +1,8 @@
 <h1>Motorcycle Details</h1>
 
 @if (motorcycle(); as item) {
+  <!-- Add the app highlight-->
+  <div appHighlight>
   <h2>{{ item.title }}</h2>
 
   <img [src]="item.thumbnail" [alt]="item.title">
@@ -9,6 +11,7 @@
   <p>Brand: {{ item.brand }}</p>
   <p>Price: {{ item.price }}</p>
   <p>Category: {{ item.category }}</p>
+  </div>
 } @else {
   <p>Motorcycle not found!</p>
 }
