@@ -24,6 +24,7 @@ export class MotorcycleDetail implements OnInit, OnDestroy {
   // Store the motorcycle title
   private motorcycleTitle = 'Unknown motorcycle';
 
+  // LifeCycle
   ngOnInit(): void {
     this.openedAt = Date.now();
 

@@ -35,8 +35,14 @@ export class MotorcycleForm {
   // Receive the motorcycle ID from the edit route
   id = input<string>();
 
+
+
+
   // Find the first input
   private firstField = viewChild<ElementRef<HTMLInputElement>>('firstField');
+
+
+
 
   // Check whether the form is editing a motorcycle
   protected isEditMode = computed(() => this.id() !== undefined);
@@ -86,11 +92,10 @@ export class MotorcycleForm {
 
   constructor() {
 
-    // Wait for the input to render; it is not ready in ngOnInit.
+    // The input is ready after rendering, but not in ngOnInit.
     afterNextRender(() => {
       this.firstField()?.nativeElement.focus();
     });
-
 
     // Fill the form when an edit ID is received
     effect(() => {

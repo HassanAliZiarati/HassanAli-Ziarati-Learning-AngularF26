@@ -10,15 +10,18 @@ export const routes: Routes = [
     path: '',
     component: MotorcycleList,
   },
+
   // Load the add form
   {
     path: 'motorcycles/add',
-    loadComponent: () => import('./motorcycle-form/motorcycle-form').then((m) => m.MotorcycleForm),
+    loadComponent: () =>
+      import('./motorcycle-form/motorcycle-form').then((m) => m.MotorcycleForm),
   },
   // Load the edit form
   {
     path: 'motorcycles/edit/:id',
-    loadComponent: () => import('./motorcycle-form/motorcycle-form').then((m) => m.MotorcycleForm),
+    loadComponent: () =>
+      import('./motorcycle-form/motorcycle-form').then((m) => m.MotorcycleForm),
     canActivate: [editGuard],
   },
   // Load motorcycle details
