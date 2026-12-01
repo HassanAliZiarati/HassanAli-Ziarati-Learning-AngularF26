@@ -116,3 +116,9 @@ I got an error because the ID was not ready in the constructor. I moved the code
 ### Leaving the detail page
 ngOnDestroy() ran when I clicked Motorcycle List or the browser's Back button. 
 The router removed the detail component, and my code showed how many seconds I stayed on the page.
+
+
+## localStorage
+I stored saved motorcycle IDs and the search text so they stay after refreshing the page.
+The motorcycle data is loaded from the API and is not stored in localStorage.
+Passwords or credit card details must never be stored in localStorage.

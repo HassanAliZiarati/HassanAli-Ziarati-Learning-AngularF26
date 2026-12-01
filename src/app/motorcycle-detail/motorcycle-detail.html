@@ -11,6 +11,12 @@
   <p>Brand: {{ item.brand }}</p>
   <p>Price: {{ item.price }}</p>
   <p>Category: {{ item.category }}</p>
+
+  <!-- Save or unsave the motorcycle -->
+  <button type="button" (click)="savedService.toggle(item.id)">
+    {{ savedService.isSaved(item.id) ? 'Unsave' : 'Save' }}
+  </button>
+
   </div>
 } @else {
   <p>Motorcycle not found!</p>

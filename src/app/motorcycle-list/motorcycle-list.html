@@ -1,4 +1,19 @@
 <h1>Motorcycle List</h1>
+
+
+<!-- Add the search -->
+<label>
+  Search motorcycles
+  <input
+    #searchInput
+    type="search"
+    [value]="searchText()"
+    (input)="searchText.set(searchInput.value)">
+</label>
+
+
+
+
 <p>Changes are saved on this device only, Will be lost when you refresh the page!</p>
 @if (isLoading()) {
   <p>Loading Motorcycles, WAIT...</p>
@@ -7,7 +22,7 @@
   <p>{{error()}}</p>
 }
 
-@for (motorcycle of motorcycleList(); track motorcycle.id) {
+@for (motorcycle of searchedMotorcycles(); track motorcycle.id) {
   <app-motorcycle-list-item
 
     appHighlight="lighblue"
@@ -26,4 +41,16 @@
   <p>{{ motorcycle.title }} </p>
 } @empty {
   <p>No motorcycle is available right now! Come back later!</p>
+}
+
+
+<h2>Saved Motorcycles</h2>
+@for (motorcycle of savedMotorcycles(); track motorcycle.id) {
+  <p>
+    <a [routerLink]="['/motorcycles', motorcycle.id]">
+      {{ motorcycle.title }}
+    </a>
+  </p>
+} @empty {
+  <p>No saved motorcycles yet.</p>
 }

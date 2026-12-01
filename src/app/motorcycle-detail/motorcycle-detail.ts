@@ -1,6 +1,7 @@
 import { Component,input, inject, computed, OnInit, OnDestroy } from '@angular/core';
 import { MotorcycleService } from '../services/motorcycle';
 import {Highlight} from '../directives/highlight';
+import {Saved} from '../services/saved';
 
 @Component({
   imports: [Highlight],
@@ -11,6 +12,8 @@ import {Highlight} from '../directives/highlight';
 export class MotorcycleDetail implements OnInit, OnDestroy {
   id = input.required<string>();
 
+  // Get the saved service
+  protected savedService = inject(Saved);
   private motorcycleService = inject(MotorcycleService);
 
   motorcycle = computed(() =>
