@@ -25,12 +25,18 @@
 @for (motorcycle of searchedMotorcycles(); track motorcycle.id) {
   <app-motorcycle-list-item
 
-    appHighlight="lighblue"
+
+
+    highlightColor="lightblue"
     [motorcycle]="motorcycle"
     [class.even] = "$even"
     [class.odd]="$odd"
     (motorcycleClicked)="onMotorcycleClicked($event)">
   </app-motorcycle-list-item>
+
+
+
+
 } @empty {
   <p>Nothing to show!!! GO BACK</p>
 }

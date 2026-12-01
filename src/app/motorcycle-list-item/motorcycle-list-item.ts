@@ -6,12 +6,20 @@ import { TitleCasePipe, CurrencyPipe } from '@angular/common';
 import { CategoryLabelPipe } from '../pipes/category-label-pipe';
 import { PriceLabelPipe} from '../pipes/price-label-pipe';
 import {Confirm} from '../directives/confirm';
+import {Highlight} from '../directives/highlight';
 
 @Component({
-  imports: [RouterLink, TitleCasePipe, CurrencyPipe, CategoryLabelPipe, PriceLabelPipe, Confirm],
+  imports: [RouterLink, TitleCasePipe, CurrencyPipe, CategoryLabelPipe, PriceLabelPipe],
   selector: 'app-motorcycle-list-item',
   styleUrl: './motorcycle-list-item.css',
   templateUrl: './motorcycle-list-item.html',
+
+  hostDirectives: [
+    {
+      directive: Highlight,
+      inputs: ['appHighlight: highlightColor'],
+    },
+  ],
 })
 
 
