@@ -1,5 +1,5 @@
 .motorcycle-item-style {
-  border: 2px solid black;
+  border: 2px solid var(--mat-sys-primary);
   text-align: center;
   margin: 5px;
 }

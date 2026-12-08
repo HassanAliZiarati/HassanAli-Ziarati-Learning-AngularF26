@@ -122,3 +122,8 @@ The router removed the detail component, and my code showed how many seconds I s
 I stored saved motorcycle IDs and the search text so they stay after refreshing the page.
 The motorcycle data is loaded from the API and is not stored in localStorage.
 Passwords or credit card details must never be stored in localStorage.
+
+
+## Angular Material
+My primary colour is #87CEEB (sky blue).
+I chose it because it reminds me of the open sky when riding a motorcycle.
