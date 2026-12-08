@@ -8,7 +8,7 @@
     #searchInput
     type="search"
     [value]="searchText()"
-    (input)="searchText.set(searchInput.value)">
+    (input)="onSearchChange(searchInput.value)">
 </label>
 
 
@@ -60,3 +60,13 @@
 } @empty {
   <p>No saved motorcycles yet.</p>
 }
+
+
+<mat-paginator
+  [length]="totalMotorcycles()"
+  [pageIndex]="pageIndex()"
+  [pageSize]="pageSize()"
+  [pageSizeOptions]="[2, 3, 5]"
+  (page)="onPageChange($event)"
+  aria-label="Motorcycle list pages">
+</mat-paginator>

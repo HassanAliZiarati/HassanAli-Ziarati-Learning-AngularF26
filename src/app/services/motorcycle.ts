@@ -2,7 +2,6 @@ import { Injectable, signal, computed, effect, inject } from '@angular/core';
 import {Motorcycle} from '../shared/models/motorcycle';
 import { MOTORCYCLE_CONFIG } from '../shared/config/motorcycle-config';
 import { HttpClient} from '@angular/common/http';
-import { map } from 'rxjs';
 
 
 @Injectable()
@@ -16,9 +15,16 @@ export class MotorcycleService {
   readonly isLoading = signal(false);
   // Error message
   readonly error = signal<string | null>(null);
-
   //ID for adding motorcycle locally
   private nextLocalID = -1;
+
+  // Signals for Pagination
+  // Current page, starting from zero
+  readonly pageIndex = signal(0);
+  // Number of motorcycles per page
+  readonly pageSize = signal(2);
+  // Total number of matching motorcycles
+  readonly totalMotorcycles = signal(0);
 
   readonly motorcycleList = this.motorcycles.asReadonly();
 
@@ -63,26 +69,47 @@ export class MotorcycleService {
 
   // Create a local ID
   nextId(): number {
-    const  id = this.nextLocalID;
-    this.nextLocalID = this.nextLocalID -1;
+    const id = this.nextLocalID;
+    this.nextLocalID = this.nextLocalID - 1;
     return id;
   }
 
-  // Load motorcycles
-  loadMotorcycles(): void {
+
+
+
+  // Load a page or search within the motorcycle category
+  loadMotorcycles(searchText: string = ''): void {
     this.isLoading.set(true);
     this.error.set(null);
 
+    const search = searchText.trim().toLowerCase();
+    const pageSize = this.pageSize();
+    const start = this.pageIndex() * pageSize;
 
-
-      // Correct path for testing: /products/category/motorcycle
-    this.http.get<{ products: Motorcycle[] }>(`${this.config.apiBaseUrl}/products/category/motorcycle`, {
-        params: { limit: 5 },
-      })
-      .pipe(map((response) => response.products))
+    this.http
+      .get<{ products: Motorcycle[]; total: number }>(
+        `${this.config.apiBaseUrl}/products/category/motorcycle`,
+        {
+          params: {
+            limit: search ? 0 : pageSize,
+            skip: search ? 0 : start,
+          },
+        },
+      )
       .subscribe({
-        next: (motorcycles) => {
-          this.motorcycles.set(motorcycles);
+        next: (response) => {
+          if (search) {
+            const matches = response.products.filter((motorcycle) =>
+              motorcycle.title.toLowerCase().includes(search),
+            );
+
+            this.motorcycles.set(matches.slice(start, start + pageSize));
+            this.totalMotorcycles.set(matches.length);
+          } else {
+            this.motorcycles.set(response.products);
+            this.totalMotorcycles.set(response.total);
+          }
+
           this.isLoading.set(false);
         },
         error: () => {

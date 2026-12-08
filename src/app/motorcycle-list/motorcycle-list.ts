@@ -6,9 +6,10 @@ import { DecimalPipe} from '@angular/common';
 import {Highlight} from '../directives/highlight';
 import {Saved} from '../services/saved';
 import { RouterLink } from '@angular/router';
+import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 
 @Component({
-  imports: [MotorcycleListItem, DecimalPipe, Highlight, RouterLink],
+  imports: [MotorcycleListItem, DecimalPipe, Highlight, RouterLink, MatPaginatorModule],
   selector: 'app-motorcycle-list',
   styleUrl: './motorcycle-list.css',
   templateUrl: './motorcycle-list.html',
@@ -16,6 +17,26 @@ import { RouterLink } from '@angular/router';
 export class MotorcycleList {
   // Replaced with Motorcycle array item
   private motorcycleService = inject(MotorcycleService);
+
+
+
+
+  // Pagination values from the service
+  pageIndex = this.motorcycleService.pageIndex;
+  pageSize = this.motorcycleService.pageSize;
+  totalMotorcycles = this.motorcycleService.totalMotorcycles;
+  // Change page and keep the current search
+  onPageChange(event: PageEvent): void {
+    this.pageIndex.set(event.pageIndex);
+    this.pageSize.set(event.pageSize);
+    this.motorcycleService.loadMotorcycles(this.searchText());
+  }
+  // Search and return to the first page
+  onSearchChange(text: string): void {
+    this.searchText.set(text);
+    this.pageIndex.set(0);
+    this.motorcycleService.loadMotorcycles(text);
+  }
 
 
 
@@ -32,9 +53,6 @@ export class MotorcycleList {
       .filter((motorcycle) => savedIds.includes(motorcycle.id));
   });
 
-
-
-
   motorcycleList = this.motorcycleService.motorcycleList;
 
   isLoading = this.motorcycleService.isLoading;
@@ -49,10 +67,6 @@ export class MotorcycleList {
     // Remove the motorcycle
     this.motorcycleService.removeMotorcycle(event.id);
   }
-
-
-
-
 
   // Key for the search text
   private searchKey = 'motorcycleApp.search';
