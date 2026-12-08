@@ -17,7 +17,11 @@ export class MotorcycleList {
   // Replaced with Motorcycle array item
   private motorcycleService = inject(MotorcycleService);
 
-  // Step20
+
+
+
+
+  // Saved motorcycle lists
   private savedService = inject(Saved);
   // Find saved motorcycles
   savedMotorcycles = computed(() => {
@@ -27,6 +31,9 @@ export class MotorcycleList {
       .motorcycleList()
       .filter((motorcycle) => savedIds.includes(motorcycle.id));
   });
+
+
+
 
   motorcycleList = this.motorcycleService.motorcycleList;
 
@@ -42,6 +49,10 @@ export class MotorcycleList {
     // Remove the motorcycle
     this.motorcycleService.removeMotorcycle(event.id);
   }
+
+
+
+
 
   // Key for the search text
   private searchKey = 'motorcycleApp.search';

@@ -9,10 +9,12 @@ import {Confirm} from '../directives/confirm';
 import {Highlight} from '../directives/highlight';
 
 @Component({
-  imports: [RouterLink, TitleCasePipe, CurrencyPipe, CategoryLabelPipe, PriceLabelPipe],
+  imports: [RouterLink, TitleCasePipe, CurrencyPipe, CategoryLabelPipe, PriceLabelPipe, Confirm],
   selector: 'app-motorcycle-list-item',
   styleUrl: './motorcycle-list-item.css',
   templateUrl: './motorcycle-list-item.html',
+
+
 
   hostDirectives: [
     {
@@ -23,8 +25,8 @@ import {Highlight} from '../directives/highlight';
 })
 
 
-export class MotorcycleListItem {
 
+export class MotorcycleListItem {
   //property that is receiving input from parent
   motorcycle = input.required<Motorcycle>();
 
@@ -34,7 +36,7 @@ export class MotorcycleListItem {
   openMotorcycle(): void {
     this.motorcycleClicked.emit({
       id: this.motorcycle().id,
-      action: 'opened'
+      action: 'opened',
     });
   }
 

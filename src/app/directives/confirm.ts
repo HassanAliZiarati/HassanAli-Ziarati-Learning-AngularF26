@@ -13,7 +13,7 @@ export class Confirm {
   // Send the confirmation
   confirmed = output<void>();
 
-  //Ask before Deleting
+  //Ask before Deleting If click okey the event will send
   askForConfirmation(): void {
     if (confirm(this.question())) {
       this.confirmed.emit();

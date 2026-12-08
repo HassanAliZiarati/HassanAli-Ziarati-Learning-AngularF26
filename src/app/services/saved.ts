@@ -6,7 +6,7 @@ import { Injectable, signal, effect } from '@angular/core';
 export class Saved {
   // Key for saved IDs in localStorage
   private storageKey = 'motorcycleApp.saved';
-  // Store saved IDs
+  // Store saved IDs, load Id's read them from local storage
   private ids = signal<number[]>(this.loadIds());
 
   // Read saved IDs
