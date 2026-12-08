@@ -6,6 +6,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatButtonModule } from '@angular/material/button';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   imports: [
@@ -54,6 +55,7 @@ export class MotorcycleForm {
   private fb = inject(FormBuilder);
   private motorcycleService = inject(MotorcycleService);
   private router = inject(Router);
+  private snackBar = inject(MatSnackBar);
 
   protected onSubmit(): void {
     // Stop if the form is invalid
@@ -69,11 +71,18 @@ export class MotorcycleForm {
     if (this.isEditMode()) {
       // Update the existing motorcycle
       this.motorcycleService.updateMotorcycle({ id, ...formValue });
+
+      this.snackBar.open('Motorcycle updated.', 'Close', {
+        duration: 3000,
+      });
     } else {
       // Add a new motorcycle
       this.motorcycleService.addMotorcycle({ id, ...formValue });
-    }
 
+      this.snackBar.open('Motorcycle added.', 'Close', {
+        duration: 3000,
+      });
+    }
     this.motorcycleForm.reset();
 
     // Open the saved motorcycle's details

@@ -2,6 +2,7 @@ import { Component,input, inject, computed, OnInit, OnDestroy } from '@angular/c
 import { MotorcycleService } from '../services/motorcycle';
 import {Highlight} from '../directives/highlight';
 import {Saved} from '../services/saved';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   imports: [Highlight],
@@ -15,6 +16,20 @@ export class MotorcycleDetail implements OnInit, OnDestroy {
   // Get the saved service
   protected savedService = inject(Saved);
   private motorcycleService = inject(MotorcycleService);
+  private snackBar = inject(MatSnackBar);
+
+  // Save or unsave and show a message
+  protected toggleSaved(id: number): void {
+    this.savedService.toggle(id);
+
+    const message = this.savedService.isSaved(id) ? 'Motorcycle saved.' : 'Motorcycle unsaved.';
+
+    this.snackBar.open(message, 'Close', {
+      duration: 3000,
+    });
+  }
+
+
 
   motorcycle = computed(() =>
     this.motorcycleService

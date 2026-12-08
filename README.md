@@ -135,7 +135,8 @@ I chose it because it reminds me of the open sky when riding a motorcycle.
  Card         |     Motorcycle list item
  Button       |     motorcycle list item -> Form submit and card action
  Paginator    |     Motorcycle list page
-
+ Dialog       |     Delete confirmation 
+ Snack bar    |     Add, edit, delete, save and unsave messages 
 ### Pagination
 I use server-side pagination with limit and skip.
 For searches, I filter and paginate the motorcycle category locally because the category endpoint ignores the search text.

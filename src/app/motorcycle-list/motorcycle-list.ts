@@ -7,6 +7,7 @@ import {Highlight} from '../directives/highlight';
 import {Saved} from '../services/saved';
 import { RouterLink } from '@angular/router';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   imports: [MotorcycleListItem, DecimalPipe, Highlight, RouterLink, MatPaginatorModule],
@@ -17,7 +18,7 @@ import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 export class MotorcycleList {
   // Replaced with Motorcycle array item
   private motorcycleService = inject(MotorcycleService);
-
+  private snackBar = inject(MatSnackBar);
 
 
 
@@ -37,7 +38,6 @@ export class MotorcycleList {
     this.pageIndex.set(0);
     this.motorcycleService.loadMotorcycles(text);
   }
-
 
 
 
@@ -66,6 +66,9 @@ export class MotorcycleList {
     console.log(event);
     // Remove the motorcycle
     this.motorcycleService.removeMotorcycle(event.id);
+    this.snackBar.open('Motorcycle deleted.', 'Close', {
+      duration: 3000,
+    });
   }
 
   // Key for the search text
