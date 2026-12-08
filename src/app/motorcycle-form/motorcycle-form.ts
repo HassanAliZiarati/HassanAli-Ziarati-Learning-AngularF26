@@ -2,9 +2,19 @@ import { Component, inject, input, effect, computed, viewChild, ElementRef, afte
 import { ReactiveFormsModule, FormBuilder, Validators, AbstractControl, ValidationErrors } from '@angular/forms';
 import { MotorcycleService } from '../services/motorcycle';
 import { Router } from '@angular/router';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [
+    ReactiveFormsModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatSelectModule,
+    MatButtonModule,
+  ],
   selector: 'app-motorcycle-form',
   styleUrl: './motorcycle-form.css',
   templateUrl: './motorcycle-form.html',
@@ -35,14 +45,8 @@ export class MotorcycleForm {
   // Receive the motorcycle ID from the edit route
   id = input<string>();
 
-
-
-
   // Find the first input
   private firstField = viewChild<ElementRef<HTMLInputElement>>('firstField');
-
-
-
 
   // Check whether the form is editing a motorcycle
   protected isEditMode = computed(() => this.id() !== undefined);
@@ -91,7 +95,6 @@ export class MotorcycleForm {
   );
 
   constructor() {
-
     // The input is ready after rendering, but not in ngOnInit.
     afterNextRender(() => {
       this.firstField()?.nativeElement.focus();

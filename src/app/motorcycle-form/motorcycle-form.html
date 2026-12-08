@@ -1,60 +1,58 @@
 <h2>{{ isEditMode() ? 'Edit Motorcycle' : 'Add Motorcycle' }}</h2>
 
 <form [formGroup]="motorcycleForm" (ngSubmit)="onSubmit()">
-  <label>
-    Brand
-    <input #firstField type="text" formControlName="brand">
-  </label>
-  @if (motorcycleForm.controls.brand.touched) {
+  <mat-form-field>
+    <mat-label>Brand</mat-label>
+    <input matInput #firstField type="text" formControlName="brand">
+
+    <mat-hint>Enter the motorcycle brand.</mat-hint>
+
     @if (motorcycleForm.controls.brand.hasError('required')) {
-      <p>Brand is required.</p>
+      <mat-error>Brand is required.</mat-error>
     }
-  <!--If there is a space: -->
+
     @if (motorcycleForm.controls.brand.hasError('spacesOnly')) {
-      <p>Brand cannot contain only spaces.</p>
+      <mat-error>Brand cannot contain only spaces.</mat-error>
     }
 
     @if (motorcycleForm.controls.brand.hasError('minlength')) {
-      <p>Brand must be at least 2 characters.</p>
+      <mat-error>Brand must be at least 2 characters.</mat-error>
     }
-  }
+  </mat-form-field>
 
-  <label>
-    Title
-    <input type="text" formControlName="title">
-  </label>
-  @if (motorcycleForm.controls.title.touched) {
+  <mat-form-field>
+    <mat-label>Title</mat-label>
+    <input matInput type="text" formControlName="title">
+
     @if (motorcycleForm.controls.title.hasError('required')) {
-      <p>Title is required.</p>
+      <mat-error>Title is required.</mat-error>
     }
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Price</mat-label>
+    <input matInput type="number" formControlName="price">
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Category</mat-label>
+    <mat-select formControlName="category">
+      <mat-option value="motorcycle">Motorcycle</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Image URL</mat-label>
+    <input matInput type="text" formControlName="thumbnail">
+  </mat-form-field>
+
+  @if (motorcycleForm.hasError('sameBrandAndTitle')) {
+    <mat-error>Brand and title must be different.</mat-error>
   }
 
-  <label>
-    Price
-    <input type="number" formControlName="price">
-  </label>
-
-  <label>
-    Category
-    <select formControlName="category">
-    <option value="motorcycle">Motorcycle</option>
-    </select>
-  </label>
-
-  <label>
-    Image URL
-    <input type="text" formControlName="thumbnail">
-  </label>
-
-  @if (
-    motorcycleForm.controls.brand.touched &&
-    motorcycleForm.controls.title.touched &&
-    motorcycleForm.hasError('sameBrandAndTitle')
-    ) {
-    <p>Brand and title must be different.</p>
-  }
-
-  <button type="submit" [disabled]="motorcycleForm.invalid">
+  <button matButton="filled"
+          type="submit"
+          [disabled]="motorcycleForm.invalid">
     {{ isEditMode() ? 'Save Changes' : 'Add Motorcycle' }}
   </button>
 </form>
