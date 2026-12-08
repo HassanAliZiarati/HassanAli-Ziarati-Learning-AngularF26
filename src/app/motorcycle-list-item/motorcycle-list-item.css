@@ -10,3 +10,12 @@ img {
   height: auto;
   border-radius: 10px;
 }
+
+mat-card-header,
+mat-card-actions {
+  justify-content: center;
+}
+
+img {
+  align-self: center;
+}

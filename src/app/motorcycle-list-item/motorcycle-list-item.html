@@ -1,38 +1,40 @@
-
-<div class="motorcycle-item-style">
-
-  <h2>{{ motorcycle().title | titlecase}}</h2>
+<mat-card class="motorcycle-item-style">
+  <mat-card-header>
+    <mat-card-title>
+      {{ motorcycle().title | titlecase }}
+    </mat-card-title>
+  </mat-card-header>
 
   <img
     [src]="motorcycle().thumbnail"
-    [alt]= "motorcycle().title" >
+    [alt]="motorcycle().title">
 
-  <p>ID: {{ motorcycle().id }}</p>
-  <p>Brand: {{ motorcycle().brand }}</p>
-  <p>{{ (motorcycle().price | currency:'CAD')| priceLabel:'Price' }}</p>
-  <p>Category: {{ motorcycle().category | categoryLabel}}</p>
+  <mat-card-content>
+    <p>ID: {{ motorcycle().id }}</p>
+    <p>Brand: {{ motorcycle().brand }}</p>
+    <p>{{ (motorcycle().price | currency:'CAD') | priceLabel:'Price' }}</p>
+    <p>Category: {{ motorcycle().category | categoryLabel }}</p>
+  </mat-card-content>
 
-  <a
-    [routerLink]="['/motorcycles', motorcycle().id]"
-    (click)="$event.stopPropagation()">
-    View Details
-  </a>
+  <mat-card-actions>
+    <a matButton="filled"
+       [routerLink]="['/motorcycles', motorcycle().id]"
+       (click)="$event.stopPropagation()">
+      View Details
+    </a>
 
-  <!--Open the edit form -->
-  <button type="button"
-          [routerLink]="['/motorcycles/edit',
-          motorcycle().id]"
-          (click)="$event.stopPropagation()">
-    Edit
-  </button>
+    <button matButton="outlined"
+            type="button"
+            [routerLink]="['/motorcycles/edit', motorcycle().id]"
+            (click)="$event.stopPropagation()">
+      Edit
+    </button>
 
-
-
-  <!-- Ask before deleting -->
-  <button
-    type="button"
-    appConfirm="Delete this motorcycle?"
-    (confirmed)="openMotorcycle()">
-    Delete
-  </button>
-</div>
+    <button matButton="outlined"
+            type="button"
+            appConfirm="Delete this motorcycle?"
+            (confirmed)="openMotorcycle()">
+      Delete
+    </button>
+  </mat-card-actions>
+</mat-card>

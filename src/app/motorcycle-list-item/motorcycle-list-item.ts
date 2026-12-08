@@ -7,9 +7,11 @@ import { CategoryLabelPipe } from '../pipes/category-label-pipe';
 import { PriceLabelPipe} from '../pipes/price-label-pipe';
 import {Confirm} from '../directives/confirm';
 import {Highlight} from '../directives/highlight';
+import { MatCardModule } from '@angular/material/card';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
-  imports: [RouterLink, TitleCasePipe, CurrencyPipe, CategoryLabelPipe, PriceLabelPipe, Confirm],
+  imports: [RouterLink, TitleCasePipe, CurrencyPipe, CategoryLabelPipe, PriceLabelPipe, Confirm, MatCardModule, MatButtonModule],
   selector: 'app-motorcycle-list-item',
   styleUrl: './motorcycle-list-item.css',
   templateUrl: './motorcycle-list-item.html',

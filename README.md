@@ -127,3 +127,12 @@ Passwords or credit card details must never be stored in localStorage.
 ## Angular Material
 My primary colour is #87CEEB (sky blue).
 I chose it because it reminds me of the open sky when riding a motorcycle.
+
+
+### Material components
+ Component    |     Where it is used
+ -----------------------------------
+ Card         |     Motorcycle list item
+ Button       |     motorcycle list item -> Form submit and card action
+
+
