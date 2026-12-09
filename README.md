@@ -137,7 +137,16 @@ I chose it because it reminds me of the open sky when riding a motorcycle.
  Paginator    |     Motorcycle list page
  Dialog       |     Delete confirmation 
  Snack bar    |     Add, edit, delete, save and unsave messages 
+
+
 ### Pagination
 I use server-side pagination with limit and skip.
 For searches, I filter and paginate the motorcycle category locally because the category endpoint ignores the search text.
 Changing the search returns to the first page.
+
+### Responsive navigation
+Desktop navigation:
+![Desktop navigation](ScreenShots/Desktop.png)
+
+Mobile navigation:
+![Mobile navigation](ScreenShots/Mobile.png)

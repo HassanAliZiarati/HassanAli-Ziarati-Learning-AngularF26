@@ -1,28 +1,59 @@
-<nav>
-  <a routerLink="/">Motorcycle List</a>
-  |
-  <a routerLink="/motorcycles/add">Add Motorcycle</a>
-  <!-- Change the editing lock -->
-  <button
-    type="button"
-    (click)="editGuardService.changeGuard()">
-    {{ editGuardService.guardEnabled()
-    ? 'Editing locked — Unlock'
-    : 'Editing unlocked — Lock' }}
-  </button>
-  @if (loadingService.isLoading()) {
-    <span>Loading...</span>
-  }
+<mat-sidenav-container>
+  <mat-sidenav #sidenav mode="over">
+    <mat-nav-list>
+      <a mat-list-item
+         routerLink="/"
+         (click)="sidenav.close()">
+        Motorcycle List
+      </a>
 
-  @if (errorService.errorMessage()) {
-    <div role="alert">
-      <p>{{ errorService.errorMessage() }}</p>
+      <a mat-list-item
+         routerLink="/motorcycles/add"
+         (click)="sidenav.close()">
+        Add Motorcycle
+      </a>
+    </mat-nav-list>
+  </mat-sidenav>
 
-      <button type="button" (click)="errorService.clearMessage()">
-        Dismiss
+  <mat-sidenav-content>
+    <mat-toolbar>
+      @if (handset()?.matches) {
+        <button matIconButton
+                type="button"
+                aria-label="Open navigation menu"
+                (click)="sidenav.open()">
+          <mat-icon>menu</mat-icon>
+        </button>
+      } @else {
+        <a matButton routerLink="/">Motorcycle List</a>
+        <a matButton routerLink="/motorcycles/add">Add Motorcycle</a>
+      }
+
+      <button matButton
+              type="button"
+              (click)="editGuardService.changeGuard()">
+        {{ editGuardService.guardEnabled()
+        ? 'Editing locked — Unlock'
+        : 'Editing unlocked — Lock' }}
       </button>
-    </div>
-  }
-</nav>
+    </mat-toolbar>
 
-<router-outlet></router-outlet>
+    @if (loadingService.isLoading()) {
+      <p>Loading...</p>
+    }
+
+    @if (errorService.errorMessage()) {
+      <div role="alert">
+        <p>{{ errorService.errorMessage() }}</p>
+
+        <button matButton
+                type="button"
+                (click)="errorService.clearMessage()">
+          Dismiss
+        </button>
+      </div>
+    }
+
+    <router-outlet></router-outlet>
+  </mat-sidenav-content>
+</mat-sidenav-container>
